@@ -1,5 +1,63 @@
-[Welcome to the basic-source-map-generator wiki!
-](https://github.com/barionleg/basic-source-map-generator/wiki/Home/)
+[Welcome to the basic-source-map-generator wiki!](https://github.com/barionleg/basic-source-map-generator/wiki/Home/)
+
+to minify: http://minify-js.com/
+
+<img width="115" height="25" alt="image" src="https://github.com/user-attachments/assets/e03225a0-18f9-4d5a-9ce8-3fd062b40e05" />
+
+<img width="938" height="344" alt="image" src="https://github.com/user-attachments/assets/3e832fa7-3a61-469f-ba0a-6f5fec230df0" />
+
+locally in generate-custom-source-map.js I changed app.js & app.min.js to my file names remove-numbers.js remove-numbers.min.js & remove-numbers.min.js.map
+
+
+````
+
+const fs = require("fs");
+const CustomSourceMapGenerator = require("./custom-source-map-generator");
+
+// Read the content of the minified JavaScript file
+const minifiedJsContent = fs.readFileSync("./remove-numbers.min.js", "utf-8");
+
+// Initialize the custom source map generator
+const customSourceMapGenerator = new CustomSourceMapGenerator("remove-numbers.min.js");
+
+// Add a mapping for the 'function hello()' part
+customSourceMapGenerator.addMapping({
+  generated: { line: 1, column: 0 },
+  original: { line: 1, column: 0 },
+});
+
+// Add a mapping for the 'console.log("Hello, world!");' part
+customSourceMapGenerator.addMapping({
+  generated: { line: 1, column: 16 },
+  original: { line: 2, column: 2 },
+});
+
+// Add a mapping for the 'hello();' part
+customSourceMapGenerator.addMapping({
+  generated: { line: 1, column: 44 },
+  original: { line: 4, column: 0 },
+});
+
+// Add the original source file and its content
+customSourceMapGenerator.addSource(
+  "remove-numbers.js",
+  fs.readFileSync("./remove-numbers.js", "utf-8")
+);
+
+// Generate the source map
+const customSourceMap = customSourceMapGenerator.generate();
+
+// Save the source map as an external file
+fs.writeFileSync("./remove-numbers.min.js.map", customSourceMap, "utf-8");
+
+console.log("Custom source map generated successfully.");
+
+
+````
+
+
+
+
 
 
 https://barionleg.github.io/basic-source-map-generator/
