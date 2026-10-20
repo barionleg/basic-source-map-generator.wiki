@@ -6,7 +6,7 @@ to minify: http://minify-js.com/
 
 <img width="938" height="344" alt="image" src="https://github.com/user-attachments/assets/3e832fa7-3a61-469f-ba0a-6f5fec230df0" />
 
-locally in generate-custom-source-map.js I changed app.js & app.min.js to my file names remove-numbers.js remove-numbers.min.js & remove-numbers.min.js.map
+locally in generate-custom-source-map.js file I changed names app.js & app.min.js  to my file names remove-numbers.js remove-numbers.min.js & remove-numbers.min.js.map respectivelly
 
 
 ````
@@ -55,10 +55,30 @@ console.log("Custom source map generated successfully.");
 
 ````
 
+locally in folder of [basic-source-map-generator](https://github.com/barionleg/basic-source-map-generator/) repository with SHIFT + mouse right button click I open cmd.exe at same folder and give to it command node generate-custom-source-map.js presented below & run (shoot enter):
 
 
 
+`````
+node generate-custom-source-map.js
 
+`````
+
+<img width="665" height="131" alt="image" src="https://github.com/user-attachments/assets/60248025-4774-49d1-9f38-47d3ec54eab9" />
+
+
+after a second I get message:  "Custom source map generated successfully."
+
+
+generated file was in locall folder of repository.
+
+thanks to [mzbac](https://github.com/mzbac) for repo-fork!
+
+
+[barionleg](https://github.com/barionleg/)
+
+___
+___
 
 https://barionleg.github.io/basic-source-map-generator/
 
