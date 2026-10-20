@@ -2,6 +2,8 @@
 ](https://github.com/barionleg/basic-source-map-generator/wiki/Home/)
 
 
+https://barionleg.github.io/basic-source-map-generator/
+
 # Basic Source Map Generator
 
 A simple, custom-built Source Map Generator for educational purposes. This implementation is basic and has limited functionality compared to the `source-map` npm package. Please note that this example should not be used in production environments.
